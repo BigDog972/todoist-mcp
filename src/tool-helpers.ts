@@ -307,38 +307,79 @@ export async function fetchAllArchivedProjects(client: TodoistApi): Promise<Proj
     })
 }
 
+/** A compiled search query, from {@link compileWildcardQuery}. */
+export type WildcardMatcher = { test(name: string): boolean }
+
 /**
- * Compiles a search query into a case-insensitive RegExp using the same wildcard
+ * Compiles a search query into a case-insensitive matcher using the same wildcard
  * semantics as server-side search (see {@link toWildcardQuery}): `*` matches any
  * sequence, `\*` is a literal asterisk, and every other character (backslashes
  * included) is matched literally. A query without an unescaped `*` matches as a
  * substring; otherwise the whole name must match.
  *
+ * Matching never backtracks: the literal parts between wildcards are found in
+ * order, each at its first place after the one before. A single regular
+ * expression with a `.*` per wildcard instead tries every way of splitting the
+ * name between them, which grows exponentially with the number of wildcards and
+ * blocks the server on a query such as `*a*a*a…b`. Each part is still matched by
+ * a case-insensitive Unicode regular expression of its literal text alone, so
+ * letters compare as they would under `/iu` (`σ`, `ς` and `Σ` are one letter),
+ * which lower-casing both sides would not give.
+ *
  * Compile once and reuse the result when filtering many names (e.g. archived
  * projects), rather than calling {@link matchesWildcardQuery} per item.
  */
-export function compileWildcardQuery(query: string): RegExp {
-    const escapeRegex = (char: string) => char.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    // Unescaped wildcard = `*` preceded by an even number of backslashes
-    const hasWildcard = /(?<!\\)(?:\\\\)*\*/.test(query)
+export function compileWildcardQuery(query: string): WildcardMatcher {
+    // The literal parts of the query, split at each unescaped `*`.
+    const parts = ['']
     const chars = [...query]
-    let pattern = ''
     for (let i = 0; i < chars.length; i++) {
         const char = chars[i] as string
-        if (char === '\\' && chars[i + 1] === '\\') {
-            pattern += '\\\\' // escaped backslash → literal backslash
-            i++
-        } else if (char === '\\' && chars[i + 1] === '*') {
-            pattern += '\\*' // escaped asterisk → literal asterisk
+        const next = chars[i + 1]
+        if (char === '\\' && (next === '\\' || next === '*')) {
+            // `\\` is a literal backslash, `\*` a literal asterisk.
+            parts[parts.length - 1] += next
             i++
         } else if (char === '*') {
-            pattern += '.*' // wildcard
+            parts.push('')
         } else {
-            pattern += escapeRegex(char)
+            parts[parts.length - 1] += char
         }
     }
-    // No wildcard → substring (unanchored) match; wildcard → match the whole name.
-    return new RegExp(hasWildcard ? `^${pattern}$` : pattern, 'iu')
+    const literal = (part: string, flags: string, suffix = '') =>
+        new RegExp(part.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&') + suffix, flags)
+
+    if (parts.length === 1) {
+        // No wildcard → substring match.
+        const substring = literal(parts[0] as string, 'iu')
+        return { test: (name) => substring.test(name) }
+    }
+
+    // Wildcard → the whole name must match: the first part at the start, the last
+    // at the end, and the middle parts in order between them.
+    const first = literal(parts[0] as string, 'iuy')
+    const last = literal(parts[parts.length - 1] as string, 'iu', '$')
+    const middles = parts.slice(1, -1).map((part) => literal(part, 'iug'))
+    return {
+        test(name) {
+            first.lastIndex = 0
+            const head = first.exec(name)
+            const tail = last.exec(name)
+            if (!head || !tail || tail.index < head[0].length) {
+                return false
+            }
+            let position = head[0].length
+            for (const middle of middles) {
+                middle.lastIndex = position
+                const found = middle.exec(name)
+                if (!found || found.index + found[0].length > tail.index) {
+                    return false
+                }
+                position = found.index + found[0].length
+            }
+            return true
+        },
+    }
 }
 
 /**
