@@ -1,3 +1,13 @@
+## [19.2.0](https://github.com/todoist/todoist-mcp/compare/v19.1.6...v19.2.0) (2026-11-30)
+
+### Features
+
+* **find-sections:** find archived sections with archivedStatus ([#810](https://github.com/todoist/todoist-mcp/issues/810)) ([40d5f33](https://github.com/todoist/todoist-mcp/commit/40d5f3352bc730c20e797d4d2620dfcff66c5762)), closes [#773](https://github.com/todoist/todoist-mcp/issues/773) [#788](https://github.com/todoist/todoist-mcp/issues/788) [#811](https://github.com/todoist/todoist-mcp/issues/811)
+
+### Bug Fixes
+
+* match client-side wildcard searches without backtracking ([#811](https://github.com/todoist/todoist-mcp/issues/811)) ([d3610dc](https://github.com/todoist/todoist-mcp/commit/d3610dc853785a57fdc4b91986040bc5b513c4d2)), closes [#810](https://github.com/todoist/todoist-mcp/issues/810)
+
 ## [19.1.6](https://github.com/todoist/todoist-mcp/compare/v19.1.5...v19.1.6) (2026-11-30)
 
 ### Bug Fixes
