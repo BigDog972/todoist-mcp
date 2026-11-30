@@ -1,3 +1,9 @@
+## [19.3.0](https://github.com/todoist/todoist-mcp/compare/v19.2.0...v19.3.0) (2026-11-30)
+
+### Features
+
+* **update-sections:** archive and unarchive sections with isArchived ([#788](https://github.com/todoist/todoist-mcp/issues/788)) ([8be69d2](https://github.com/todoist/todoist-mcp/commit/8be69d20c727cb91bd42f76ad7a52bc5aa7cbbea))
+
 ## [19.2.0](https://github.com/todoist/todoist-mcp/compare/v19.1.6...v19.2.0) (2026-11-30)
 
 ### Features
