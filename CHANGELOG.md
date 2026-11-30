@@ -1,3 +1,9 @@
+## [19.1.5](https://github.com/todoist/todoist-mcp/compare/v19.1.4...v19.1.5) (2026-11-30)
+
+### Bug Fixes
+
+* **mcp-apps:** follow the host's dark theme in the task list ([#805](https://github.com/todoist/todoist-mcp/issues/805)) ([4ad9138](https://github.com/todoist/todoist-mcp/commit/4ad9138a30940414594f90eba05fc555e6fb6555))
+
 ## [19.1.4](https://github.com/todoist/todoist-mcp/compare/v19.1.3...v19.1.4) (2026-11-30)
 
 ### Bug Fixes
