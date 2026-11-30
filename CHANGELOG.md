@@ -1,3 +1,10 @@
+## [19.1.3](https://github.com/todoist/todoist-mcp/compare/v19.1.2...v19.1.3) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update dependency date-fns to v4.4.0 ([#796](https://github.com/todoist/todoist-mcp/issues/796)) ([c2f53ca](https://github.com/todoist/todoist-mcp/commit/c2f53cada41a1f88dbf496dff8ad660baf8e4652))
+* **deps:** update dependency express to v5.3.0 ([#799](https://github.com/todoist/todoist-mcp/issues/799)) ([9fb46bb](https://github.com/todoist/todoist-mcp/commit/9fb46bbe13f627583192f1b8557e1f1e1c8e43af))
+
 ## [19.1.2](https://github.com/todoist/todoist-mcp/compare/v19.1.1...v19.1.2) (2026-11-30)
 
 ### Bug Fixes
