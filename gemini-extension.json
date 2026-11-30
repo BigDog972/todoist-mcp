@@ -1,6 +1,6 @@
 {
     "name": "todoist",
-    "version": "19.1.3",
+    "version": "19.1.4",
     "description": "Official Todoist extension. Manage tasks and projects with Todoist's hosted MCP server.",
     "mcpServers": {
         "todoist": {
