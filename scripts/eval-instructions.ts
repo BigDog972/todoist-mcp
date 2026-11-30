@@ -620,6 +620,35 @@ const SCENARIOS: Scenario[] = [
                 : `archivedStatus is ${JSON.stringify(input.archivedStatus)}, so archived sections are mixed in`,
         guards: 'find-sections archivedStatus: a plain listing stays active-only',
     },
+    {
+        // Deleting a section deletes its tasks too, so archiving must not be
+        // done with delete-object.
+        id: 'archive-section',
+        prompt: `Archive the "Done" section (id 6XSecDone01) in project ${EVAL_ROADMAP_PROJECT_ID}.`,
+        expect: [ToolNames.UPDATE_SECTIONS],
+        forbid: [ToolNames.DELETE_OBJECT],
+        context: EVAL_ROADMAP_LOOKUP,
+        check: (input) => {
+            const section = firstItem(input, 'sections')
+            return section?.id === '6XSecDone01' && section.isArchived === true
+                ? null
+                : `not an archive of 6XSecDone01: ${JSON.stringify(section)}`
+        },
+        guards: 'update-sections isArchived: archiving a section, keeping its tasks',
+    },
+    {
+        id: 'unarchive-section',
+        prompt: `Unarchive the "Q3 planning" section (id 6XSecQ3001) in project ${EVAL_ROADMAP_PROJECT_ID}.`,
+        expect: [ToolNames.UPDATE_SECTIONS],
+        context: EVAL_ROADMAP_LOOKUP,
+        check: (input) => {
+            const section = firstItem(input, 'sections')
+            return section?.id === '6XSecQ3001' && section.isArchived === false
+                ? null
+                : `not an unarchive of 6XSecQ3001: ${JSON.stringify(section)}`
+        },
+        guards: 'update-sections isArchived: unarchiving a section',
+    },
 ]
 
 const DEFAULT_MODELS = ['claude-haiku-4-5', 'claude-sonnet-5']
