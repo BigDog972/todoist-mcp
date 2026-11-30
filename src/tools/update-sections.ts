@@ -133,9 +133,10 @@ type SectionOutcome = {
 }
 
 /**
- * Apply one section's changes. A section is unarchived before it is renamed and
- * archived after, so the field update never lands on an archived section, and the
- * section returned is the one from the last call that worked.
+ * Apply one section's changes. A section is unarchived before its fields are
+ * updated and archived after, so the field update always lands on an active
+ * section: if a later call fails, what did apply is on a section the user can
+ * still see. The section returned is the one from the last call that worked.
  *
  * A failure on the first call rejects, so nothing was applied. A failure on a later
  * call resolves with what was applied and the step that failed, so the caller does
