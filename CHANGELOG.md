@@ -1,3 +1,10 @@
+## [19.1.2](https://github.com/todoist/todoist-mcp/compare/v19.1.1...v19.1.2) (2026-11-30)
+
+### Bug Fixes
+
+* **deps:** update dependency @todoist/sdk to v24.1.4 ([#790](https://github.com/todoist/todoist-mcp/issues/790)) ([5e6738d](https://github.com/todoist/todoist-mcp/commit/5e6738d1d8c7a8be9199f22d87fff2b3dbe75e7f))
+* **deps:** update dependency dotenv to v17.4.2 ([#798](https://github.com/todoist/todoist-mcp/issues/798)) ([994a9bb](https://github.com/todoist/todoist-mcp/commit/994a9bb1033b4b99fa0eac161c251e18e10d9ffa))
+
 ## [19.1.1](https://github.com/todoist/todoist-mcp/compare/v19.1.0...v19.1.1) (2026-11-27)
 
 ### Bug Fixes
