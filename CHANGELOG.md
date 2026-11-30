@@ -1,3 +1,9 @@
+## [19.1.6](https://github.com/todoist/todoist-mcp/compare/v19.1.5...v19.1.6) (2026-11-30)
+
+### Bug Fixes
+
+* report confirmations through mcp-core 2.0 ([#806](https://github.com/todoist/todoist-mcp/issues/806)) ([23b6c1e](https://github.com/todoist/todoist-mcp/commit/23b6c1e93bab7444a9b9d6d1e6d6de31729d1ddc)), closes [todoist/mcp-core#24](https://github.com/todoist/mcp-core/issues/24)
+
 ## [19.1.5](https://github.com/todoist/todoist-mcp/compare/v19.1.4...v19.1.5) (2026-11-30)
 
 ### Bug Fixes
