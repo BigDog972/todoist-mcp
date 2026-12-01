@@ -1,3 +1,9 @@
+## [19.3.1](https://github.com/todoist/todoist-mcp/compare/v19.3.0...v19.3.1) (2026-12-01)
+
+### Bug Fixes
+
+* **view-attachment:** name the allowed hosts in the fileUrl description ([#815](https://github.com/todoist/todoist-mcp/issues/815)) ([9e8a476](https://github.com/todoist/todoist-mcp/commit/9e8a47690b15a7d71cbc9c2964be19a29fd2a0f5))
+
 ## [19.3.0](https://github.com/todoist/todoist-mcp/compare/v19.2.0...v19.3.0) (2026-11-30)
 
 ### Features
