@@ -1,3 +1,13 @@
+## [20.0.0](https://github.com/todoist/todoist-mcp/compare/v19.3.1...v20.0.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* carry template attachments and calendar settings as JSON strings (#816)
+
+### Bug Fixes
+
+* carry template attachments and calendar settings as JSON strings ([#816](https://github.com/todoist/todoist-mcp/issues/816)) ([8b4f575](https://github.com/todoist/todoist-mcp/commit/8b4f575557a5527369afaa5bcf05dc154d11b371))
+
 ## [19.3.1](https://github.com/todoist/todoist-mcp/compare/v19.3.0...v19.3.1) (2026-12-01)
 
 ### Bug Fixes
