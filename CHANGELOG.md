@@ -1,3 +1,13 @@
+## [21.0.0](https://github.com/todoist/todoist-mcp/compare/v20.1.0...v21.0.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* carry template attachments and calendar settings as objects again (#819)
+
+### Reverts
+
+* carry template attachments and calendar settings as objects again ([#819](https://github.com/todoist/todoist-mcp/issues/819)) ([a44c7d2](https://github.com/todoist/todoist-mcp/commit/a44c7d2c25fc748b34eba6a8df6e7795efd967dc))
+
 ## [20.1.0](https://github.com/todoist/todoist-mcp/compare/v20.0.0...v20.1.0) (2026-12-01)
 
 ### Features
