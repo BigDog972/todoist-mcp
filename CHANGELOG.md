@@ -1,3 +1,9 @@
+## [20.1.0](https://github.com/todoist/todoist-mcp/compare/v20.0.0...v20.1.0) (2026-12-01)
+
+### Features
+
+* point to the Automations and Comms MCP servers ([#818](https://github.com/todoist/todoist-mcp/issues/818)) ([9b129cc](https://github.com/todoist/todoist-mcp/commit/9b129cc99b1dbc38281f6f654e6c86ae71dba9e8))
+
 ## [20.0.0](https://github.com/todoist/todoist-mcp/compare/v19.3.1...v20.0.0) (2026-12-01)
 
 ### ⚠ BREAKING CHANGES
