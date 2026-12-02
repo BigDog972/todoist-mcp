@@ -1,3 +1,9 @@
+## [21.0.1](https://github.com/todoist/todoist-mcp/compare/v21.0.0...v21.0.1) (2026-12-02)
+
+### Bug Fixes
+
+* Match assignment output schema ([#820](https://github.com/todoist/todoist-mcp/issues/820)) ([4ae4a92](https://github.com/todoist/todoist-mcp/commit/4ae4a9237e7695fe6b81d02e9930a83fc4aef944))
+
 ## [21.0.0](https://github.com/todoist/todoist-mcp/compare/v20.1.0...v21.0.0) (2026-12-01)
 
 ### ⚠ BREAKING CHANGES
