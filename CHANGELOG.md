@@ -1,3 +1,9 @@
+## [21.0.2](https://github.com/todoist/todoist-mcp/compare/v21.0.1...v21.0.2) (2026-12-02)
+
+### Bug Fixes
+
+* stop asking for confirmation before deletes and imports ([#823](https://github.com/todoist/todoist-mcp/issues/823)) ([8667b1c](https://github.com/todoist/todoist-mcp/commit/8667b1ca98b6315331738b8274134c5ffd9ae967))
+
 ## [21.0.1](https://github.com/todoist/todoist-mcp/compare/v21.0.0...v21.0.1) (2026-12-02)
 
 ### Bug Fixes
