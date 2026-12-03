@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { readJson } from './state.ts'
+import { AGENT_DOCS, TEST_HELPER_PATHS } from './tree.ts'
 import type { Step } from './verify.ts'
 
 const bin = (tool: string) => `node_modules/.bin/${tool}`
@@ -16,6 +17,37 @@ export const VERIFY_STEPS: Step[] = [
     { name: 'types', command: bin('tsc'), args: ['--noEmit'] },
     { name: 'types:tools', command: bin('tsc'), args: ['--noEmit', '-p', '.agents/scripts'] },
     { name: 'tests', command: bin('vitest'), args: ['run'], env: CI_ENV },
+    {
+        name: 'tests:agents',
+        command: bin('vitest'),
+        args: ['run', '--config', 'vitest.agents.config.ts'],
+        env: CI_ENV,
+        // After the package tests, so two vitest pools don't slow each other into timeouts.
+        after: 'tests',
+        // Everything in the checkout the agent tooling's tests read, so other changes can't affect
+        // them. A deleted or renamed file runs them too, since instructions.test.ts checks every
+        // path the agent docs name exists.
+        onlyWhenChanged: [
+            '.agents/',
+            'vitest.agents.config.ts',
+            // The scripts the docs name, the commands CI runs and what `npm pack` includes.
+            'package.json',
+            // The oxfmt, tsc and lefthook the tests run.
+            'package-lock.json',
+            // Extended by .agents/scripts/tsconfig.json, which the Pi extension test runs tsc on.
+            'tsconfig.json',
+            '.oxfmtrc.json',
+            '.github/workflows/',
+            'lefthook.yml',
+            '.claude/',
+            '.codex/',
+            // Absent on purpose: hook-wiring.test.ts checks it stays so, and adding it must run them.
+            '.cursor/',
+            '.pi/',
+            ...AGENT_DOCS,
+            ...TEST_HELPER_PATHS,
+        ],
+    },
     { name: 'build', command: 'npm', args: ['run', '--silent', 'build'], env: CI_ENV },
     {
         name: 'schemas',
@@ -41,6 +73,7 @@ export const VERIFY_STEPS: Step[] = [
 export const CI_EQUIVALENTS: { run: string; steps: string[] }[] = [
     { run: 'npm ci', steps: [] }, // the preflight checks node_modules matches the lockfile
     { run: 'npm run test', steps: ['tests'] },
+    { run: 'npm run test:agents', steps: ['tests:agents'] },
     { run: 'npm run type-check', steps: ['types', 'types:tools'] },
     { run: 'npm run format:check', steps: ['lint', 'format'] },
     { run: 'npm run lint:schemas', steps: ['build', 'schemas'] },

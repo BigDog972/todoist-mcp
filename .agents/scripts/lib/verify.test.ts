@@ -204,6 +204,62 @@ describe('a code change', () => {
     })
 })
 
+describe('a step that runs only when what it reads changed', () => {
+    const SKIPPED =
+        '- tests:agents skipped: nothing it reads changed since main; CI runs it on every pull request'
+    const agentTests = (step: Step): Step => ({ ...step, onlyWhenChanged: ['.agents/'] })
+
+    it('is skipped, and counts as passed, when nothing it reads changed', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        const result = await verify([pass('lint'), agentTests(fail('tests:agents'))])
+        expect(result).toEqual({ ok: true, recorded: true })
+        expect(lines).toContain(SKIPPED)
+    })
+
+    it('runs when a path it reads changed', async () => {
+        repo.write('.agents/scripts/tool.ts', 'export const t = 1\n')
+        const result = await verify([agentTests(fail('tests:agents'))])
+        expect(result).toEqual({ ok: false, recorded: false })
+        expect(lines[0]).toMatch(/^✗ tests:agents \(exit 3/)
+    })
+
+    it('still runs the steps that come after it when it is skipped', async () => {
+        repo.write('src/a.ts', 'export const a = 2\n')
+        const result = await verify([
+            agentTests(pass('tests:agents')),
+            pass('report', { after: 'tests:agents' }),
+        ])
+        expect(result).toEqual({ ok: true, recorded: true })
+        expect(lines).toContain(SKIPPED)
+        expect(lines.some((line) => /^✓ report \(\d+\.\ds\)$/.test(line))).toBe(true)
+    })
+
+    it('runs when nothing changed since the base, as every step does', async () => {
+        const result = await verify([agentTests(fail('tests:agents'))])
+        expect(result).toEqual({ ok: false, recorded: false })
+        expect(lines[0]).toBe('No changes since main; checking the tree anyway.')
+        expect(lines[1]).toMatch(/^✗ tests:agents \(exit 3/)
+    })
+
+    it.each([
+        ['deleted', () => rmSync(join(repo.dir, 'src/a.ts'))],
+        ['renamed', () => repo.git(['mv', 'src/a.ts', 'src/renamed.ts'])],
+    ])('runs when a file was %s, since the agent docs may name it', async (_kind, change) => {
+        change()
+        const result = await verify([agentTests(fail('tests:agents'))])
+        expect(result).toEqual({ ok: false, recorded: false })
+        expect(lines).not.toContain(SKIPPED)
+        expect(lines[0]).toMatch(/^✗ tests:agents \(exit 3/)
+    })
+
+    it('runs without a default branch to compare with', async () => {
+        const result = await verify([agentTests(fail('tests:agents'))], { base: null })
+        expect(result).toEqual({ ok: false, recorded: false })
+        expect(lines).not.toContain(SKIPPED)
+        expect(lines[1]).toMatch(/^✗ tests:agents \(exit 3/)
+    })
+})
+
 describe('what counts as a change', () => {
     it('sees an untracked file as a change', async () => {
         repo.write('src/new.ts', 'new\n')
