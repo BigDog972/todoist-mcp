@@ -1,3 +1,37 @@
+## [22.0.0](https://github.com/todoist/todoist-mcp/compare/v21.0.3...v22.0.0) (2026-12-04)
+
+### ⚠ BREAKING CHANGES
+
+* **view-attachment:** ** `view-attachment` takes `commentId` in place of
+`fileUrl`, hence `fix!`. The tool is exported from `src/index.ts`, and
+models that learned to pass a URL will get an input validation error
+naming `commentId`.
+
+AGENTS.md now says to take an object's ID rather than its URL where the
+URL belongs to a Todoist object, and keeps the host-pattern rule for
+other model-supplied URLs (template IDs).
+
+**Evidence:** the new tests (takes a comment ID, refuses a URL alongside
+or in place of it, fetches the given comment's file, refuses a comment
+without a file or with a link) failed before the change and pass after.
+`src/usage-tracking.test.ts` now also pins the SDK's host allowlist for
+the `Comment` overload this tool uses. `npm run verify` passes. Not run
+against the real Todoist API.
+
+**Evals:** a new `view-attachment-by-comment` scenario asks for the file
+attached to a comment by ID. 10 repeats per model: Haiku 4.5 0/10 →
+10/10, Sonnet 5 0/10 → 10/10 (before, both looked the comment up first
+to find a URL). The full suite at 5 repeats, on the 32 scenarios shared
+with a `main` run: Sonnet 5 158/160 → 158/160, Haiku 4.5 154/160 →
+151/160. Haiku's misses are `bulk-add-one-call` (5/5 → 3/5) and the
+template-saving scenarios, none of which this change touches; the
+* **view-attachment:** view-attachment takes `commentId` in place of
+`fileUrl`.
+
+### Bug Fixes
+
+* **view-attachment:** take the comment ID instead of the file URL ([#825](https://github.com/todoist/todoist-mcp/issues/825)) ([440cbef](https://github.com/todoist/todoist-mcp/commit/440cbef705c6d3bf42b1e070aff0bee0d95d9ce5)), closes [#717](https://github.com/todoist/todoist-mcp/issues/717) [#826](https://github.com/todoist/todoist-mcp/issues/826) [#827](https://github.com/todoist/todoist-mcp/issues/827) [#826](https://github.com/todoist/todoist-mcp/issues/826)
+
 ## [21.0.3](https://github.com/todoist/todoist-mcp/compare/v21.0.2...v21.0.3) (2026-12-04)
 
 ### Bug Fixes
