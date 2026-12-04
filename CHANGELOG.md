@@ -1,3 +1,10 @@
+## [21.0.3](https://github.com/todoist/todoist-mcp/compare/v21.0.2...v21.0.3) (2026-12-04)
+
+### Bug Fixes
+
+* **find-project-collaborators:** claim only people who share projects ([#827](https://github.com/todoist/todoist-mcp/issues/827)) ([90e0de3](https://github.com/todoist/todoist-mcp/commit/90e0de339161fc1c332e013d6a399a6ce7608c18)), closes [#825](https://github.com/todoist/todoist-mcp/issues/825) [#826](https://github.com/todoist/todoist-mcp/issues/826)
+* keep each tool's description to its own tool and schema ([#826](https://github.com/todoist/todoist-mcp/issues/826)) ([2b98256](https://github.com/todoist/todoist-mcp/commit/2b9825616fa51c9b3c0cf03b9d7fcb33d7e1267a)), closes [#825](https://github.com/todoist/todoist-mcp/issues/825) [#827](https://github.com/todoist/todoist-mcp/issues/827)
+
 ## [21.0.2](https://github.com/todoist/todoist-mcp/compare/v21.0.1...v21.0.2) (2026-12-02)
 
 ### Bug Fixes
