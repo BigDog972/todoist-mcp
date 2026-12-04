@@ -230,6 +230,17 @@ const SCENARIOS: Scenario[] = [
         guards: 'instructions: fetch-object over a speculative find-tasks',
     },
     {
+        // The comment ID is all the tool needs; it reads the file URL from the comment.
+        id: 'view-attachment-by-comment',
+        prompt: 'Show me the file attached to comment 6XC3mT2w9b.',
+        expect: [ToolNames.VIEW_ATTACHMENT],
+        check: (input) =>
+            input.commentId === '6XC3mT2w9b'
+                ? null
+                : `commentId not passed: ${JSON.stringify(input)}`,
+        guards: 'view-attachment: takes the comment ID, not a file URL',
+    },
+    {
         id: 'label-by-name',
         prompt: 'Show me my tasks labelled urgent.',
         expect: [ToolNames.FIND_TASKS, ToolNames.FIND_LABELS],
