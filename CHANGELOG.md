@@ -1,3 +1,9 @@
+## [22.0.1](https://github.com/todoist/todoist-mcp/compare/v22.0.0...v22.0.1) (2026-12-06)
+
+### Bug Fixes
+
+* **deps:** update @todoist/mcp-core to 2.0.1 ([#833](https://github.com/todoist/todoist-mcp/issues/833)) ([b9c07bd](https://github.com/todoist/todoist-mcp/commit/b9c07bd334b88638e23db219a06803db5e77da21))
+
 ## [22.0.0](https://github.com/todoist/todoist-mcp/compare/v21.0.3...v22.0.0) (2026-12-04)
 
 ### ⚠ BREAKING CHANGES
