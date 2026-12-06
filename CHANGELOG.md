@@ -1,3 +1,11 @@
+## [22.0.2](https://github.com/todoist/todoist-mcp/compare/v22.0.1...v22.0.2) (2026-12-06)
+
+### Bug Fixes
+
+* **user-resolver:** don't guess between two people with the same full name ([#832](https://github.com/todoist/todoist-mcp/issues/832)) ([26c797e](https://github.com/todoist/todoist-mcp/commit/26c797e9bbf565d87563ca6e151fe27f033b16a5)), closes [#760](https://github.com/todoist/todoist-mcp/issues/760) [#760](https://github.com/todoist/todoist-mcp/issues/760) [#761](https://github.com/todoist/todoist-mcp/issues/761)
+* **view-attachment:** name the file by its attachment, not its storage URL ([#831](https://github.com/todoist/todoist-mcp/issues/831)) ([9d82e21](https://github.com/todoist/todoist-mcp/commit/9d82e219eba786824ae71a2c880f6af5ac4fa44f)), closes [#476](https://github.com/todoist/todoist-mcp/issues/476) [#825](https://github.com/todoist/todoist-mcp/issues/825) [#825](https://github.com/todoist/todoist-mcp/issues/825)
+* **view-attachment:** read SVG attachments as text, not as an image ([#830](https://github.com/todoist/todoist-mcp/issues/830)) ([496716e](https://github.com/todoist/todoist-mcp/commit/496716e1d3e86f6646bf2482ece80e7f6045481f)), closes [#476](https://github.com/todoist/todoist-mcp/issues/476)
+
 ## [22.0.1](https://github.com/todoist/todoist-mcp/compare/v22.0.0...v22.0.1) (2026-12-06)
 
 ### Bug Fixes
