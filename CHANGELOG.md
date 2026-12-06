@@ -1,3 +1,9 @@
+## [22.0.3](https://github.com/todoist/todoist-mcp/compare/v22.0.2...v22.0.3) (2026-12-06)
+
+### Bug Fixes
+
+* **user-resolver:** match a person's name whatever its accents ([#834](https://github.com/todoist/todoist-mcp/issues/834)) ([7e47249](https://github.com/todoist/todoist-mcp/commit/7e47249a48c78d16ead719e2a618ccc4afe38279))
+
 ## [22.0.2](https://github.com/todoist/todoist-mcp/compare/v22.0.1...v22.0.2) (2026-12-06)
 
 ### Bug Fixes
