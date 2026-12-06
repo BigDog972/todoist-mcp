@@ -245,7 +245,7 @@ describe('UserResolver', () => {
     })
 
     describe('resolveProjectCollaborator', () => {
-        it('leaves an exact name two people on the project share to the account-wide lookup', async () => {
+        it('names both people when two on the project share an exact name', async () => {
             mockClient.getProjectCollaborators = vi.fn().mockResolvedValue({
                 results: [
                     { id: 'u1', name: 'Alex Kim', email: 'alex.kim@example.com' },
@@ -256,7 +256,9 @@ describe('UserResolver', () => {
 
             await expect(
                 resolver.resolveProjectCollaborator(mockClient, 'project-1', 'Alex Kim'),
-            ).resolves.toBeNull()
+            ).rejects.toThrow(
+                '"Alex Kim" matches 2 people: "Alex Kim" (ID u1), "Alex Kim" (ID u2). Retry with the ID of the one you mean.',
+            )
         })
     })
 

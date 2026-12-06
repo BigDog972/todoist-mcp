@@ -193,16 +193,11 @@ function findCollaborators(
     }
 
     const searchTerm = input.toLowerCase()
-    const byName = uniqueById(collaborators.filter((c) => c.name.toLowerCase() === searchTerm))
+    const byName = collaborators.filter((c) => c.name.toLowerCase() === searchTerm)
     if (byName.length > 0) return byName
 
     const byEmail = collaborators.find((c) => c.email.toLowerCase() === searchTerm)
     return byEmail ? [byEmail] : []
-}
-
-/** Counts a person once however many projects they share. */
-function uniqueById(collaborators: ProjectCollaborator[]): ProjectCollaborator[] {
-    return [...new Map(collaborators.map((c) => [c.id, c])).values()]
 }
 
 /**
@@ -221,7 +216,7 @@ function findPartialMatches(
         byName.length > 0
             ? byName
             : collaborators.filter((c) => c.email.toLowerCase().includes(searchTerm))
-    return uniqueById(matches)
+    return [...new Map(matches.map((c) => [c.id, c])).values()]
 }
 
 /** One person settles a reference; several are named so the caller can pick. */
@@ -255,7 +250,8 @@ export class UserResolver {
      * Resolve a user name or ID to a user ID by looking up collaborators across all shared projects.
      * Supports exact name matches, partial matches, email matches, and the "me" keyword.
      *
-     * @throws AmbiguousUserError when a partial name or email fits more than one person
+     * @throws AmbiguousUserError when a reference fits more than one person: a
+     * partial name or email, or a full name two people share
      */
     async resolveUser(client: TodoistApi, nameOrId: string): Promise<ResolvedUser | null> {
         const match = await this.matchUser(client, nameOrId)
@@ -356,6 +352,10 @@ export class UserResolver {
      * A partial name is left to the account-wide lookup because it prefers an
      * exact match on any shared project, and a partial match here would hide
      * that person behind someone with a similar name.
+     *
+     * @throws AmbiguousUserError when two people on the project share the full
+     * name. They are named from this project alone, so the error lists only
+     * people the task can go to, without reading every shared project.
      */
     async resolveProjectCollaborator(
         client: TodoistApi,
@@ -368,11 +368,11 @@ export class UserResolver {
         }
 
         const collaborators = await this.getProjectCollaborators(client, projectId)
-        const matches = findCollaborators(collaborators, trimmedInput)
-        // Two people here sharing the name is left to the account-wide lookup,
-        // which names them both.
-        const [onlyMatch] = matches
-        return matches.length === 1 && onlyMatch ? toResolvedUser(onlyMatch) : null
+        const match = toUserMatch(findCollaborators(collaborators, trimmedInput))
+        if (match && 'named' in match) {
+            throw new AmbiguousUserError(describeAmbiguousReference(trimmedInput, match))
+        }
+        return match
     }
 
     /**

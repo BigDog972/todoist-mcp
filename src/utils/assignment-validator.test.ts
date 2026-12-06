@@ -167,10 +167,11 @@ describe('assignmentValidator.validateTaskCreationAssignment', () => {
         })
     })
 
-    it('names both people when two collaborators of the target project share a full name', async () => {
+    it('names only the target project people when two of them share a full name', async () => {
         const otherAda = { id: 'ada-2-id', name: 'Ada Lovelace', email: 'a.lovelace@example.org' }
+        const adaElsewhere = { id: 'ada-3-id', name: 'Ada Lovelace', email: 'al@example.net' }
         client.getProjectCollaborators.mockImplementation(async (projectId: string) =>
-            page(projectId === TARGET_PROJECT_ID ? [ada, otherAda] : [grace]),
+            page(projectId === TARGET_PROJECT_ID ? [ada, otherAda] : [grace, adaElsewhere]),
         )
 
         const result = await assignmentValidator.validateTaskCreationAssignment(
@@ -188,6 +189,7 @@ describe('assignmentValidator.validateTaskCreationAssignment', () => {
                     '"Ada Lovelace" matches 2 people: "Ada Lovelace" (ID ada-id), "Ada Lovelace" (ID ada-2-id). Retry with the ID of the one you mean.',
             },
         })
+        expect(client.getProjects).not.toHaveBeenCalled()
     })
 
     it('resolves "me" to the current user', async () => {
