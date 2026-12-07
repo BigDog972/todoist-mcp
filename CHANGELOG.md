@@ -1,3 +1,9 @@
+## [22.0.4](https://github.com/todoist/todoist-mcp/compare/v22.0.3...v22.0.4) (2026-12-07)
+
+### Bug Fixes
+
+* **tools:** Document batch limits for MCP clients ([#835](https://github.com/todoist/todoist-mcp/issues/835)) ([30f7c6e](https://github.com/todoist/todoist-mcp/commit/30f7c6e2bd5fdddc1e588766ac23b46e4efee4e1))
+
 ## [22.0.3](https://github.com/todoist/todoist-mcp/compare/v22.0.2...v22.0.3) (2026-12-06)
 
 ### Bug Fixes
