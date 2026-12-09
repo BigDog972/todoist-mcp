@@ -1,3 +1,9 @@
+## [22.1.0](https://github.com/todoist/todoist-mcp/compare/v22.0.5...v22.1.0) (2026-12-09)
+
+### Features
+
+* Delete saved templates with delete-object ([#718](https://github.com/todoist/todoist-mcp/issues/718)) ([4ec4d7f](https://github.com/todoist/todoist-mcp/commit/4ec4d7fd40fb223d5b1d7485018fc7b54bcfa41e)), closes [todoist/todoist-sdk-typescript#774](https://github.com/todoist/todoist-sdk-typescript/issues/774) [#822](https://github.com/todoist/todoist-mcp/issues/822) [todoist/specs#368](https://github.com/todoist/specs/issues/368) [#678](https://github.com/todoist/todoist-mcp/issues/678) [todoist/todoist-sdk-typescript#774](https://github.com/todoist/todoist-sdk-typescript/issues/774) [Doist/Todoist#31805](https://github.com/Doist/Todoist/issues/31805)
+
 ## [22.0.5](https://github.com/todoist/todoist-mcp/compare/v22.0.4...v22.0.5) (2026-12-09)
 
 ### Bug Fixes
