@@ -353,6 +353,110 @@ describe('registerTools error path', () => {
         consoleError.mockRestore()
     })
 
+    it('recursively redacts nested user content and descriptions while preserving diagnostic IDs', async () => {
+        const { mock, server, client } = captureRegisterToolMock()
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        registerTools({
+            tools: [
+                buildToolFixture({
+                    outputSchema: {},
+                    execute: async () => {
+                        throw new Error('boom')
+                    },
+                }),
+            ],
+            server,
+            client,
+        })
+
+        const callback = mock.mock.calls[0]?.[2] as (
+            args: Record<string, unknown>,
+            context: unknown,
+        ) => Promise<unknown>
+
+        await callback(
+            {
+                limit: 10,
+                cursor: 'cursor-1',
+                tasks: [
+                    {
+                        id: 't1',
+                        projectId: 'p1',
+                        sectionId: 's1',
+                        parentId: 'pa1',
+                        content: 'Private task',
+                        description: 'Private notes',
+                    },
+                ],
+                comments: [{ taskId: 't1', content: 'Private comment' }],
+            },
+            {},
+        )
+
+        const loggedArgs = consoleError.mock.calls[0]?.[1] as {
+            args: {
+                limit: number
+                cursor: string
+                tasks: Array<Record<string, unknown>>
+                comments: Array<Record<string, unknown>>
+            }
+        }
+        expect(loggedArgs.args.limit).toBe(10)
+        expect(loggedArgs.args.cursor).toBe('cursor-1')
+        expect(loggedArgs.args.tasks[0]).toEqual({
+            id: 't1',
+            projectId: 'p1',
+            sectionId: 's1',
+            parentId: 'pa1',
+            content: '[redacted]',
+            description: '[redacted]',
+        })
+        expect(loggedArgs.args.comments[0]).toEqual({
+            taskId: 't1',
+            content: '[redacted]',
+        })
+        expect(JSON.stringify(loggedArgs)).not.toMatch(/Private (task|notes|comment)/)
+
+        consoleError.mockRestore()
+    })
+
+    it('cuts off arguments nested deeper than any tool takes', async () => {
+        const { mock, server, client } = captureRegisterToolMock()
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        registerTools({
+            tools: [
+                buildToolFixture({
+                    outputSchema: {},
+                    execute: async () => {
+                        throw new Error('boom')
+                    },
+                }),
+            ],
+            server,
+            client,
+        })
+
+        const callback = mock.mock.calls[0]?.[2] as (
+            args: Record<string, unknown>,
+            context: unknown,
+        ) => Promise<unknown>
+
+        let nested: Record<string, unknown> = { description: 'Secret detail' }
+        for (let level = 0; level < 10_000; level++) {
+            nested = { child: nested }
+        }
+
+        await callback({ nested }, {})
+
+        const loggedArgs = JSON.stringify(consoleError.mock.calls[0]?.[1])
+        expect(loggedArgs).toContain('"[truncated]"')
+        expect(loggedArgs).not.toContain('Secret detail')
+
+        consoleError.mockRestore()
+    })
+
     it('keeps quoted text in a thrown error out of error logs', async () => {
         const { mock, server, client } = captureRegisterToolMock()
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})

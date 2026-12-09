@@ -63,16 +63,42 @@ const USE_STRUCTURED_CONTENT =
 
 // Argument names whose values carry user content rather than identifiers, and so
 // must not reach server logs when a tool throws.
-const REDACTED_ARG_KEYS = new Set(['file', 'csvFileContent', 'content'])
+const REDACTED_ARG_KEYS = new Set(['file', 'csvFileContent', 'content', 'description'])
 
-function redactArgs(args: unknown): unknown {
-    if (!args || typeof args !== 'object' || Array.isArray(args)) {
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+        return false
+    }
+    const proto = Object.getPrototypeOf(value)
+    return proto === Object.prototype || proto === null
+}
+
+// Tool arguments nest only a few levels deep. Anything deeper is cut off, so the
+// walk always ends, whatever it is given.
+const MAX_LOGGED_ARG_DEPTH = 10
+
+function redactArgs(args: unknown, depth = 0): unknown {
+    if (args === null || typeof args !== 'object') {
+        return args
+    }
+
+    if (depth >= MAX_LOGGED_ARG_DEPTH) {
+        return '[truncated]'
+    }
+
+    if (Array.isArray(args)) {
+        return args.map((item) => redactArgs(item, depth + 1))
+    }
+
+    if (!isPlainObject(args)) {
         return args
     }
 
     return Object.fromEntries(
-        Object.entries(args as Record<string, unknown>).map(([key, value]) =>
-            REDACTED_ARG_KEYS.has(key) && value !== undefined ? [key, '[redacted]'] : [key, value],
+        Object.entries(args).map(([key, value]) =>
+            REDACTED_ARG_KEYS.has(key) && value !== undefined
+                ? [key, '[redacted]']
+                : [key, redactArgs(value, depth + 1)],
         ),
     )
 }
