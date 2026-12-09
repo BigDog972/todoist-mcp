@@ -1,3 +1,10 @@
+## [22.0.5](https://github.com/todoist/todoist-mcp/compare/v22.0.4...v22.0.5) (2026-12-09)
+
+### Bug Fixes
+
+* recursively redact nested user content in error logs ([#839](https://github.com/todoist/todoist-mcp/issues/839)) ([fb1eb91](https://github.com/todoist/todoist-mcp/commit/fb1eb9139402ed063f5ac6339101d164b9529cc2)), closes [#838](https://github.com/todoist/todoist-mcp/issues/838)
+* set task link attributes during sanitization instead of regex replacement ([#837](https://github.com/todoist/todoist-mcp/issues/837)) ([12bb2ec](https://github.com/todoist/todoist-mcp/commit/12bb2ecc40823bb60d037d2e7d53334c82236cc5)), closes [#836](https://github.com/todoist/todoist-mcp/issues/836)
+
 ## [22.0.4](https://github.com/todoist/todoist-mcp/compare/v22.0.3...v22.0.4) (2026-12-07)
 
 ### Bug Fixes
