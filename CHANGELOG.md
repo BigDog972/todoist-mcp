@@ -1,3 +1,9 @@
+## [24.1.0](https://github.com/todoist/todoist-mcp/compare/v24.0.2...v24.1.0) (2026-12-10)
+
+### Features
+
+* add server info and status labels for find-tasks-by-date ([#850](https://github.com/todoist/todoist-mcp/issues/850)) ([f2f5e7d](https://github.com/todoist/todoist-mcp/commit/f2f5e7d014120ec4519513b1e92ea3ac68f73dba))
+
 ## [24.0.2](https://github.com/todoist/todoist-mcp/compare/v24.0.1...v24.0.2) (2026-12-10)
 
 ### Bug Fixes
