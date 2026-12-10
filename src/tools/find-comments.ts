@@ -51,7 +51,9 @@ const findComments = {
         // Validate that exactly one search parameter is provided
         const searchParams = [args.taskId, args.projectId, args.commentId].filter(Boolean)
         if (searchParams.length === 0) {
-            throw new Error('Must provide exactly one of: taskId, projectId, or commentId.')
+            throw new Error(
+                `Provide exactly one of taskId, projectId or commentId: comments cannot be listed across the whole account. For a task or project you know by name, get its ID with ${ToolNames.FIND_TASKS} or ${ToolNames.FIND_PROJECTS} first.`,
+            )
         }
         if (searchParams.length > 1) {
             throw new Error(
