@@ -74,6 +74,24 @@ const description =
     'The official Todoist MCP server. Add, update, schedule, complete and search tasks, with priorities, due dates, deadlines, durations, labels and assignees. Organise projects, sections and folders, personal or in a workspace. Add, edit and read comments and view their attachments, and manage labels, saved filters, reminders and templates. Find collaborators, check or set your status, and review activity, project health and productivity stats.'
 
 /**
+ * Where clients and directories send people to learn about the server and set it up.
+ */
+const websiteUrl = 'https://github.com/todoist/todoist-mcp'
+
+/**
+ * The Todoist logo, 512px, shown beside the server's name in clients and directories. It is the
+ * plugin icon in this repository, pinned to a commit so later changes to the file can't break it.
+ * Some clients only show icons hosted on the server's own domain; a Todoist-hosted copy would reach those.
+ */
+const icons = [
+    {
+        src: 'https://raw.githubusercontent.com/todoist/todoist-mcp/32d4a743847808ce93536124a87719020d81c8b2/plugins/todoist/.claude-plugin/icon.png',
+        mimeType: 'image/png',
+        sizes: ['512x512'],
+    },
+]
+
+/**
  * Create the MCP server.
  * @param token - The user's Todoist API token.
  * @param baseUrl - The base URL for the todoist API.
@@ -89,7 +107,14 @@ function getMcpServer({
     features?: Features
 }) {
     const server = new McpServer(
-        { name: 'todoist-mcp-server', version: TODOIST_MCP_VERSION, description },
+        {
+            name: 'todoist-mcp-server',
+            title: 'Todoist',
+            version: TODOIST_MCP_VERSION,
+            description,
+            websiteUrl,
+            icons,
+        },
         {
             capabilities: {
                 tools: { listChanged: true },

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { type ColorKey, TodoistApi } from '@todoist/sdk'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -126,6 +127,26 @@ describe('productivity-analysis prompt', () => {
 })
 
 describe('server info', () => {
+    // Directories show the icon beside the server's name and want a vector or at least 128px.
+    // The icon is the plugin's own, served from this repository, so moving it breaks the link.
+    it('should advertise a high-resolution icon that this repository serves', async () => {
+        const { icons } = (await withClient(async (client) => client.getServerVersion())) ?? {}
+        const repoPrefix =
+            'https://raw.githubusercontent.com/todoist/todoist-mcp/32d4a743847808ce93536124a87719020d81c8b2/'
+
+        expect(icons).toEqual([
+            {
+                src: `${repoPrefix}plugins/todoist/.claude-plugin/icon.png`,
+                mimeType: 'image/png',
+                sizes: ['512x512'],
+            },
+        ])
+        const iconPath = icons?.[0]?.src.slice(repoPrefix.length) ?? ''
+        const png = readFileSync(new URL(`../${iconPath}`, import.meta.url))
+        // A PNG's IHDR chunk holds its width and height at bytes 16 and 20.
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([512, 512])
+    })
+
     // The description tells the people using a client what the server is for, in a server list
     // or a connector directory, before any tool is listed or called.
     it('should describe what the server does', async () => {
@@ -134,6 +155,8 @@ describe('server info', () => {
         expect(serverVersion).toEqual(
             expect.objectContaining({
                 name: 'todoist-mcp-server',
+                title: 'Todoist',
+                websiteUrl: 'https://github.com/todoist/todoist-mcp',
                 description:
                     'The official Todoist MCP server. Add, update, schedule, complete and search tasks, with priorities, due dates, deadlines, durations, labels and assignees. Organise projects, sections and folders, personal or in a workspace. Add, edit and read comments and view their attachments, and manage labels, saved filters, reminders and templates. Find collaborators, check or set your status, and review activity, project health and productivity stats.',
             }),
