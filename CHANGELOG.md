@@ -1,3 +1,9 @@
+## [24.0.1](https://github.com/todoist/todoist-mcp/compare/v24.0.0...v24.0.1) (2026-12-10)
+
+### Bug Fixes
+
+* give find-activity task priorities as p1 to p4 ([#847](https://github.com/todoist/todoist-mcp/issues/847)) ([e988b21](https://github.com/todoist/todoist-mcp/commit/e988b217b7468c986e0bd38cd64ac741d7a17ceb))
+
 ## [24.0.0](https://github.com/todoist/todoist-mcp/compare/v23.0.1...v24.0.0) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES
