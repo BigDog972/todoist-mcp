@@ -429,4 +429,25 @@ describe(`${FIND_ACTIVITY} tool`, () => {
             })
         })
     })
+
+    describe('event fields', () => {
+        it('should leave a priority that is not an API priority as it is', async () => {
+            mockTodoistApi.getActivityLogs.mockResolvedValue({
+                results: [
+                    createMockActivityEvent({
+                        extraData: { priority: 0, lastPriority: 'high', order: 4 },
+                    }),
+                ],
+                nextCursor: null,
+            })
+
+            const result = await findActivity.execute({ limit: 20 }, mockTodoistApi)
+
+            expect(result.structuredContent.events[0]?.extraData).toEqual({
+                priority: 0,
+                lastPriority: 'high',
+                order: 4,
+            })
+        })
+    })
 })

@@ -144,7 +144,10 @@ const ActivityEventSchema = z.object({
     parentProjectId: z.string().optional(),
     parentItemId: z.string().optional(),
     initiatorId: z.string().optional().describe('User who initiated the event.'),
-    extraData: z.record(z.string(), z.unknown()).optional(),
+    extraData: z
+        .record(z.string(), z.unknown())
+        .optional()
+        .describe('Varies by event. Task priorities are p1 (highest) to p4 (lowest).'),
 })
 
 /**
