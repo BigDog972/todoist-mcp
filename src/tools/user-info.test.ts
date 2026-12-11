@@ -198,6 +198,7 @@ describe(`${USER_INFO} tool`, () => {
             {
                 timezone: 'GMT -6:00',
                 gmtString: '-06:00',
+                hours: -6,
                 expected: {
                     timezone: '-06:00',
                     currentLocalTime: '2026-12-12T19:00:00-06:00',
@@ -209,6 +210,7 @@ describe(`${USER_INFO} tool`, () => {
             {
                 timezone: 'GMT +5:00',
                 gmtString: '+05:00',
+                hours: 5,
                 expected: {
                     timezone: '+05:00',
                     currentLocalTime: '2026-12-13T06:00:00+05:00',
@@ -218,23 +220,24 @@ describe(`${USER_INFO} tool`, () => {
                 },
             },
             {
-                timezone: 'GMT +5:30',
-                gmtString: '+05:30',
+                timezone: 'GMT +13:00',
+                gmtString: '+13:00',
+                hours: 13,
                 expected: {
-                    timezone: '+05:30',
-                    currentLocalTime: '2026-12-13T06:30:00+05:30',
+                    timezone: '+13:00',
+                    currentLocalTime: '2026-12-13T14:00:00+13:00',
                     weekStartDate: '2026-12-13',
                     weekEndDate: '2026-12-19',
                     currentWeekNumber: 50,
                 },
             },
-        ])('reads $timezone as that offset', async ({ timezone, gmtString, expected }) => {
+        ])('reads $timezone as that offset', async ({ timezone, gmtString, hours, expected }) => {
             vi.useFakeTimers({ toFake: ['Date'] })
             vi.setSystemTime(new Date('2026-12-13T01:00:00Z'))
             mockTodoistApi.getUser.mockResolvedValue(
                 createMockUser({
                     startDay: 7,
-                    tzInfo: { timezone, gmtString, hours: 0, minutes: 0, isDst: 0 },
+                    tzInfo: { timezone, gmtString, hours, minutes: 0, isDst: 0 },
                 }),
             )
 

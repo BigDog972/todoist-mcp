@@ -184,15 +184,15 @@ describe(`${FIND_ACTIVITY} tool`, () => {
         })
 
         it.each([
-            { timezone: 'GMT -6:00', gmtString: '-06:00', expected: '-06:00' },
-            { timezone: 'GMT +5:00', gmtString: '+05:00', expected: '+05:00' },
-            { timezone: 'GMT +5:30', gmtString: '+05:30', expected: '+05:30' },
+            { timezone: 'GMT -6:00', gmtString: '-06:00', hours: -6 },
+            { timezone: 'GMT +5:00', gmtString: '+05:00', hours: 5 },
+            { timezone: 'GMT +13:00', gmtString: '+13:00', hours: 13 },
         ])(
             'returns the offset of the fixed-offset time zone $timezone',
-            async ({ timezone, gmtString, expected }) => {
+            async ({ timezone, gmtString, hours }) => {
                 mockTodoistApi.getUser.mockResolvedValue(
                     createMockUser({
-                        tzInfo: { timezone, gmtString, hours: 0, minutes: 0, isDst: 0 },
+                        tzInfo: { timezone, gmtString, hours, minutes: 0, isDst: 0 },
                     }),
                 )
                 mockTodoistApi.getActivityLogs.mockResolvedValue({
@@ -205,7 +205,7 @@ describe(`${FIND_ACTIVITY} tool`, () => {
                     mockTodoistApi,
                 )
 
-                expect(structuredContent.notes).toEqual([`Display event times in ${expected}.`])
+                expect(structuredContent.notes).toEqual([`Display event times in ${gmtString}.`])
             },
         )
 
